@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>POPPY STUDIO | Qaswida Producer - Zanzibar</title>
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary-red: #b30000;
+      --primary-blue: #0033cc;
+      --light-bg: #f5f7fa;
+      --text-dark: #222;
+      --text-light: #fff;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: var(--light-bg);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* Animated Background */
+    .animated-bg {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: -1;
+      background: linear-gradient(120deg, #ff0000, #0000ff, #ffff00, #00ff00, #ffffff, #ffa500);
+      background-size: 600% 600%;
+      animation: gradientShift 12s ease infinite;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Navigation */
+    header {
+      background: rgba(0, 0, 0, 0.7);
+      padding: 1rem 2rem;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-light);
+      position: relative;
+    }
+
+    .logo::after {
+      content: "POPPY";
+      position: absolute;
+      top: -10px;
+      left: 0;
+      font-size: 0.7rem;
+      color: #ffa500;
+      animation: wave 2s infinite;
+    }
+
+    @keyframes wave {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+
+    .nav-links a {
+      color: var(--text-light);
+      text-decoration: none;
+      font-weight: 400;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Hero */
+    .hero {
+      color: var(--text-light);
+      padding: 5rem 2rem;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero h1 {
+      font-size: 2.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+    }
+
+    .btn {
+      background: var(--primary-red);
+      color: white;
+      padding: 0.9rem 2.5rem;
+      border: none;
+      border-radius: 30px;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+
+    .btn:hover {
+      background: #800000;
+    }
+
+    /* Sections */
+    section {
+      padding: 4rem 2rem;
+      max-width: 1200px;
+      margin: auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      font-size: 2.2rem;
+      color: var(--primary-blue);
+    }
+
+    /* Services */
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .service-card {
+      background: white;
+      padding: 2rem;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+
+    .service-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .service-card i {
+      font-size: 2.5rem;
+      color: var(--primary-red);
+      margin-bottom: 1rem;
+    }
+
+    /* Gallery */
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1.2rem;
+    }
+
+    .gallery img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 10px;
+      transition: transform 0.3s;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Contact */
+    .contact {
+      background: white;
+      border-radius: 12px;
+      padding: 2.5rem;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+    }
+
+    .contact p {
+      margin: 0.6rem 0;
+    }
+
+    .socials a {
+      margin-right: 1.2rem;
+      color: var(--primary-blue);
+      font-size: 1.6rem;
+      transition: color 0.3s;
+    }
+
+    .socials a:hover {
+      color: var(--primary-red);
+    }
+
+    /* Footer */
+    footer {
+      background: var(--text-dark);
+      color: var(--text-light);
+      text-align: center;
+      padding: 2rem;
+    }
+
+    /* WhatsApp Float */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: #25d366;
+      color: white;
+      font-size: 2rem;
+      padding: 1rem;
+      border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      transition: transform 0.3s;
+      z-index: 1000;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Animated Background -->
+  <div class="animated-bg"></div>
+
+  <!-- Navigation -->
+  <header>
+    <nav>
+      <div class="logo">POPPY STUDIO</div>
+      <ul class="nav-links">
+        <li><a href="#home">Nyumbani</a></li>
+        <li><a href="#about">Kuhusu</a></li>
+        <li><a href="#services">Huduma</a></li>
+        <li><a href="#gallery">Picha</a></li>
+        <li><a href="#contact">Mawasiliano</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section id="home" class="hero">
+    <h1>POPPY STUDIO</h1>
+    <p>Qaswida Producer | Maharusi, Mahafali & Shughuli za Kislamu</p>
+    <p><strong>Ahmad Khamis Haroub</strong> - Zanzibar</p>
+    <a href="#contact" class="btn">Wasiliana Nasi</a>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <h2>Kuhusu Sisi</h2>
+    <p>
+      POPPY STUDIO iko Zanzibar, chini ya uongozi wa <strong>Ahmad Khamis Haroub</strong>. Tumejizatiti kutoa huduma bora za kuimba na kutengeneza qaswida za maharusi, mahafali ya shule na shughuli mbalimbali za kislamu. Tunatumia vifaa bora ya kisasa kuhakikisha unapokea huduma bora zaidi.
+    </p>
+  </section>
+
+  <!-- Services -->
+  <section id="services">
+    <h2>Huduma Zetu</h2>
+    <div class="services">
+      <div class="service-card">
+        <i class="fas fa-music"></i>
+        <h3>Qaswida za Maharusi</h3>
+        <p>Tunaimba na kutengeneza qaswida za harusi zenye baraka na mafanikio.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-graduation-cap"></i>
+        <h3>Mahafali ya Shule</h3>
+        <p>Shirika lako katika mahafali ya shule kwa qaswida zenye mafundisho.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-mosque"></i>
+        <h3>Shughuli za Kislamu</h3>
+        <p>Tunashiriki katika shughuli mbalimbali za kislamu kwa qaswida zinazofaa.</p>
+      </div>
+      <div class="service-card">
+        <i class="fas fa-headphones"></i>
+        <h3>Uchapishaji wa Nyimbo</h3>
+        <p>Tunachapisha nyimbo zako kwa ubora wa hali ya juu.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gallery -->
+  <section id="gallery">
+    <h2>Maktaba ya Picha</h2>
+    <div class="gallery">
+      <img src="https://images.unsplash.com/photo-1598488035139-bdbb2231ce04?auto=format&fit=crop&w=800&q=60" alt="Studio ya muziki">
+      <img src="https://images.unsplash.com/photo-1583394838336-acd977736f90?auto=format&fit=crop&w=800&q=60" alt="Headphones">
+      <img src="https://images.unsplash.com/photo-1515934751635-481eff0427b2?auto=format&fit=crop&w=800&q=60" alt="Harusi ya Kislamu">
+      <img src="https://images.unsplash.com/photo-1515934333421-0b6b5e0a4e88?auto=format&fit=crop&w=800&q=60" alt="Mapambo ya harusi">
+      <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=800&q=60" alt="Mahafali ya shule">
+      <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=800&q=60" alt="Mwanamume anayeimba">
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Mawasiliano</h2>
+    <div class="contact">
+      <p><strong>Msimamizi:</strong> Ahmad Khamis Haroub</p>
+      <p><strong>Simu:</strong> <a href="tel:+2556549944998">0654994998</a></p>
+      <p><strong>Email:</strong> <a href="mailto:ahmadharoub381@gmail.com">ahmadharoub381@gmail.com</a></p>
+      <p><strong>Eneo:</strong> Zanzibar, Tanzania</p>
+
+      <div class="socials">
+        <a href="https://instagram.com/ahmadbinmufeiys" target="_blank"><i class="fab fa-instagram"></i></a>
+        <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+        <a href="https://tiktok.com/@binalbany" target="_blank"><i class="fab fa-tiktok"></i></a>
+        <a href="https://wa.me/2556549944998" target="_blank"><i class="fab fa-whatsapp"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2024 POPPY STUDIO - Haki Zote Zimehifadhiwa.</p>
+    <p>Imetengenezwa na Ahmad Khamis Haroub - Zanzibar</p>
+  </footer>
+
+  <!-- WhatsApp Float -->
+  <a href="https://wa.me/2556549944998" class="whatsapp-float" target="_blank">
+    <i class="fab fa-whatsapp"></i>
+  </a>
+
+</body>
+</html>
